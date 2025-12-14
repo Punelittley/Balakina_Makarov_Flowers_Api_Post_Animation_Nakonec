@@ -1,0 +1,105 @@
+.addProductsSection {
+    margin: 60px 0;
+    padding: 0 20px;
+}
+
+.toggleButtonContainer {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.toggleButton {
+    background: #205529;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.toggleButton:hover {
+    background: #1a4722;
+}
+
+.formContainer {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid rgba(32, 85, 41, 0.1);
+    border-radius: 12px;
+}
+
+.formTitle {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #205529;
+    font-size: 1.8rem;
+    font-family: "Instrument Serif";
+}
+
+.formGroup {
+    margin-bottom: 20px;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: 5px;
+    color: #205529;
+    font-family: "Pontano Sans";
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(32, 85, 41, 0.3);
+    border-radius: 6px;
+    font-family: "Pontano Sans";
+}
+
+.formGroup textarea {
+    min-height: 80px;
+}
+
+.formGroup input[type="file"] {
+    padding: 8px;
+}
+
+.message {
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 6px;
+    text-align: center;
+    font-family: "Pontano Sans";
+}
+
+.success {
+    background: rgba(76, 175, 80, 0.1);
+    color: #2e7d32;
+}
+
+.error {
+    background: rgba(211, 47, 47, 0.1);
+    color: #d32f2f;
+}
+
+.submitButton {
+    width: 100%;
+    padding: 12px;
+    background: #205529;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: "Pontano Sans";
+    cursor: pointer;
+}
+
+.submitButton:hover:not(:disabled) {
+    background: #1a4722;
+}
+
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
