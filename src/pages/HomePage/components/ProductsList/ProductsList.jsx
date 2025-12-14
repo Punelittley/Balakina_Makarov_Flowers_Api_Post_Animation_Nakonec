@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion"; // ← ДОБАВЬ ЭТУ СТРОКУ
+import { motion } from "framer-motion";
 import axios from "axios";
 import styles from "./ProductsList.module.css";
 
@@ -8,32 +8,17 @@ function ProductsList({ refreshTrigger }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // === ВАРИАНТЫ АНИМАЦИЙ ИЗ ДОКУМЕНТАЦИИ ===
-    // Пример 4: Stagger animation
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                delayChildren: 0.2,
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
     const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: { type: "spring", stiffness: 100 },
+        hidden: { opacity: 0, scale: 0.9 },
+        visible: { 
+            opacity: 1, 
+            scale: 1,
+            transition: { duration: 0.4 }
         },
-        // Пример 2: Hover анимация
         hover: {
-            scale: 1.05,
-            rotate: 1,
-            boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.2)",
-            transition: { type: "spring", stiffness: 300 },
+            scale: 1.03,
+            rotate: 0.5,
+            transition: { type: "spring", stiffness: 200 }
         }
     };
 
@@ -62,33 +47,43 @@ function ProductsList({ refreshTrigger }) {
     if (products.length === 0) return <div className={styles.empty}>Товаров пока нет</div>;
 
     return (
-        <div className={styles.productsListSection}>
+        <motion.div 
+            className={styles.productsListSection}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+        >
             <h2 className={styles.sectionTitle}>Созданные товары</h2>
             
-            <motion.div 
-                className={styles.productsGrid}
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-            >
-                {products.map((product) => (
+            <div className={styles.productsGrid}>
+                {products.map((product, index) => (
                     <motion.div 
                         key={product.id} 
                         className={styles.productCard}
                         variants={itemVariants}
                         initial="hidden"
                         animate="visible"
-                        whileHover="hover" 
+                        whileHover="hover"
+                        transition={{ delay: index * 0.05 }}
                     >
                         {product.image && (
-                            <div className={styles.productImage}>
+                            <motion.div 
+                                className={styles.productImage}
+                                whileHover={{ scale: 1.05 }}
+                                transition={{ duration: 0.3 }}
+                            >
                                 <img src={product.image} alt={product.name} />
-                            </div>
+                            </motion.div>
                         )}
                         <div className={styles.productInfo}>
                             <h3 className={styles.productName}>{product.name}</h3>
                             {product.price && (
-                                <p className={styles.productPrice}>${parseFloat(product.price).toFixed(2)}</p>
+                                <motion.p 
+                                    className={styles.productPrice}
+                                    whileHover={{ scale: 1.05 }}
+                                >
+                                    ${parseFloat(product.price).toFixed(2)}
+                                </motion.p>
                             )}
                             <p className={styles.productDescription}>
                                 {product.description && product.description.length > 100
@@ -101,12 +96,17 @@ function ProductsList({ refreshTrigger }) {
                         </div>
                     </motion.div> 
                 ))}
-            </motion.div> 
-            
-            <div className={styles.stats}>
-                Всего товаров: <strong>{products.length}</strong>
             </div>
-        </div>
+            
+            <motion.div 
+                className={styles.stats}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+            >
+                Всего товаров: <strong>{products.length}</strong>
+            </motion.div>
+        </motion.div>
     );
 }
 

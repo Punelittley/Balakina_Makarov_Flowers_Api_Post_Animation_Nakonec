@@ -16,46 +16,12 @@ function AddProducts({ onProductCreated }) {
     const [isFormVisible, setIsFormVisible] = useState(false);
 
     const fadeInVariants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, scale: 0.95 }, 
         visible: {
             opacity: 1,
-            y: 0,
-            transition: { duration: 0.6, ease: "easeOut" },
+            scale: 1, 
+            transition: { duration: 0.4, ease: "easeInOut" }, 
         },
-        exit: { opacity: 0, y: -20 } 
-    };
-
-    const hoverVariants = {
-        hover: {
-            scale: 1.05,
-            backgroundColor: "#1a4722", 
-            transition: { type: "spring", stiffness: 300 },
-        },
-    };
-
-    const successAnimation = {
-        animate: {
-            scale: [1, 1.05, 1],
-            backgroundColor: [
-                "rgba(76, 175, 80, 0.1)",
-                "rgba(76, 175, 80, 0.2)",
-                "rgba(76, 175, 80, 0.1)"
-            ],
-            transition: {
-                duration: 1.5,
-                repeat: 1,
-                repeatType: "reverse"
-            }
-        }
-    };
-
-    const scrollAnimation = {
-        hidden: { opacity: 0, x: -50 },
-        visible: {
-            opacity: 1,
-            x: 0,
-            transition: { duration: 0.8, delay: 0.2 }
-        }
     };
 
     const handleInputChange = (e) => {
@@ -145,23 +111,14 @@ function AddProducts({ onProductCreated }) {
     };
 
     return (
-        <motion.div 
-            className={styles.addProductsSection}
-            variants={scrollAnimation} 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-        >
+        <div className={styles.addProductsSection}>
             <div className={styles.toggleButtonContainer}>
-                <motion.button 
+                <button 
                     onClick={toggleFormVisibility} 
                     className={styles.toggleButton}
-                    whileTap={{ scale: 0.95 }} 
-                    variants={hoverVariants} 
-                    whileHover="hover"
                 >
                     {isFormVisible ? "Скрыть форму добавления" : "+ Добавить новый товар"}
-                </motion.button>
+                </button>
             </div>
 
             <AnimatePresence>
@@ -171,13 +128,13 @@ function AddProducts({ onProductCreated }) {
                         variants={fadeInVariants}
                         initial="hidden"
                         animate="visible"
-                        exit="exit"
+                        exit="hidden"
                     >
                         <h2 className={styles.formTitle}>Добавление нового товара</h2>
                         <form onSubmit={handleSubmit} encType="multipart/form-data">
                             <div className={styles.formGroup}>
                                 <label htmlFor="name">Название товара:</label>
-                                <motion.input
+                                <input
                                     type="text"
                                     id="name"
                                     name="name"
@@ -185,16 +142,12 @@ function AddProducts({ onProductCreated }) {
                                     onChange={handleInputChange}
                                     placeholder="Введите название товара"
                                     required
-                                    whileFocus={{ 
-                                        scale: 1.02,
-                                        boxShadow: "0 0 0 2px #205529"
-                                    }}
                                 />
                             </div>
 
                             <div className={styles.formGroup}>
                                 <label htmlFor="price">Цена:</label>
-                                <motion.input
+                                <input
                                     type="number"
                                     id="price"
                                     name="price"
@@ -204,16 +157,12 @@ function AddProducts({ onProductCreated }) {
                                     min="0"
                                     step="0.01"
                                     required
-                                    whileFocus={{ 
-                                        scale: 1.02,
-                                        boxShadow: "0 0 0 2px #205529"
-                                    }}
                                 />
                             </div>
 
                             <div className={styles.formGroup}>
                                 <label htmlFor="description">Описание:</label>
-                                <motion.textarea
+                                <textarea
                                     id="description"
                                     name="description"
                                     value={formData.description}
@@ -221,60 +170,39 @@ function AddProducts({ onProductCreated }) {
                                     placeholder="Введите описание товара"
                                     rows="4"
                                     required
-                                    whileFocus={{ 
-                                        scale: 1.02,
-                                        boxShadow: "0 0 0 2px #205529"
-                                    }}
                                 />
                             </div>
 
                             <div className={styles.formGroup}>
                                 <label htmlFor="image">Изображение:</label>
-                                <motion.input
+                                <input
                                     type="file"
                                     id="image"
                                     name="image"
                                     onChange={handleFileChange}
                                     accept="image/*"
                                     required
-                                    whileFocus={{ 
-                                        scale: 1.02,
-                                        boxShadow: "0 0 0 2px #205529"
-                                    }}
                                 />
                             </div>
 
-                            <AnimatePresence>
-                                {message && (
-                                    <motion.div 
-                                        className={`${styles.message} ${styles[messageType]}`}
-                                        initial={{ opacity: 0, y: -10 }}
-                                        animate={messageType === "success" ? "animate" : { opacity: 1, y: 0 }}
-                                        variants={messageType === "success" ? successAnimation : {}}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.3 }}
-                                    >
-                                        {message}
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                            {message && (
+                                <div className={`${styles.message} ${styles[messageType]}`}>
+                                    {message}
+                                </div>
+                            )}
 
-                            <motion.button 
+                            <button 
                                 type="submit" 
                                 disabled={isSubmitting} 
                                 className={styles.submitButton}
-                                whileTap={{ scale: 0.95 }}
-                                variants={hoverVariants}
-                                whileHover={isSubmitting ? {} : "hover"}
-                                animate={isSubmitting ? { opacity: 0.7 } : {}}
                             >
                                 {isSubmitting ? "Создание..." : "Создать товар"}
-                            </motion.button>
+                            </button>
                         </form>
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.div>
+        </div>
     );
 }
 
